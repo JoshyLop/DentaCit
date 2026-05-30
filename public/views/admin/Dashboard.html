@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DentaCit - Admin | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --deep: #0F2340;
+            --primary: #2563EB;
+            --bg: #F1F3F8;
+            --card: #FFFFFF;
+            --pending: #F59E0B;
+            --ok: #10B981;
+            --bad: #EF4444;
+            --text: #0b1220;
+            --muted: #5b667a;
+            --border: #e6e9f2;
+            --shadow: 0 10px 30px rgba(15, 35, 64, .08);
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        header {
+            background: var(--deep);
+            color: #fff;
+            padding: 14px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .topbar {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: #fff;
+            display: grid;
+            place-items: center;
+            color: var(--deep);
+            font-weight: 800;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-family: "Fraunces", serif;
+            font-size: 18px
+        }
+
+        .brand div {
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, .85);
+            margin-top: 2px
+        }
+
+        .wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 18px 16px 44px
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            overflow: auto;
+            padding: 10px 0 6px;
+        }
+
+        .tab-btn {
+            border: 1px solid rgba(255, 255, 255, .14);
+            color: #fff;
+            background: rgba(255, 255, 255, .06);
+            padding: 10px 12px;
+            border-radius: 999px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background .15s ease, border-color .15s ease;
+        }
+
+        .tab-btn[aria-selected="true"] {
+            background: #fff;
+            color: var(--deep);
+            border-color: #fff;
+        }
+
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 16px;
+            margin-top: 14px;
+        }
+
+        .panel h2 {
+            margin: 0 0 8px;
+            font-family: "Fraunces", serif;
+            font-size: 20px;
+        }
+
+        .muted {
+            color: var(--muted);
+            margin: 0 0 12px;
+            line-height: 1.45
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px
+        }
+
+        @media (min-width: 900px) {
+            .grid-4 {
+                grid-template-columns: repeat(4, 1fr)
+            }
+        }
+
+        .metric {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            background: #fff;
+        }
+
+        .metric .k {
+            font-size: 12.5px;
+            color: var(--muted);
+            font-weight: 800
+        }
+
+        .metric .v {
+            font-size: 22px;
+            font-weight: 950;
+            margin-top: 6px
+        }
+
+        .metric .hint {
+            font-size: 12.5px;
+            color: var(--muted);
+            margin-top: 4px
+        }
+
+        .cards-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px
+        }
+
+        @media (min-width: 900px) {
+            .cards-row {
+                grid-template-columns: 1fr 0.8fr
+            }
+        }
+
+        .calendar {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #fff;
+            padding: 12px;
+        }
+
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-top: 10px
+        }
+
+        .dow {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 900;
+            text-align: center
+        }
+
+        .day {
+            border: 1px dashed rgba(15, 35, 64, .18);
+            border-radius: 10px;
+            padding: 10px 0;
+            text-align: center;
+            font-weight: 900;
+            font-size: 12.5px;
+            color: #1f2a3d;
+            background: linear-gradient(180deg, #fff 0%, #fbfcff 100%);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid var(--border)
+        }
+
+        thead th {
+            background: #f8f9fc;
+            font-size: 12.5px;
+            color: #344055;
+            text-align: left;
+            padding: 12px
+        }
+
+        tbody td {
+            padding: 12px;
+            border-top: 1px solid var(--border);
+            font-size: 13.5px;
+            color: #111827
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-size: 12.5px;
+            border: 1px solid transparent
+        }
+
+        .badge-pend {
+            background: rgba(245, 158, 11, .14);
+            color: #92400e;
+            border-color: rgba(245, 158, 11, .22)
+        }
+
+        .badge-ok {
+            background: rgba(16, 185, 129, .14);
+            color: #065f46;
+            border-color: rgba(16, 185, 129, .22)
+        }
+
+        .badge-bad {
+            background: rgba(239, 68, 68, .14);
+            color: #7f1d1d;
+            border-color: rgba(239, 68, 68, .22)
+        }
+
+        .btn {
+            appearance: none;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-weight: 900;
+            font-size: 13.5px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform .06s ease, filter .2s ease;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .btn:active {
+            transform: translateY(1px)
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff
+        }
+
+        .btn-primary:hover {
+            filter: brightness(.97)
+        }
+
+        .btn-success {
+            background: var(--ok);
+            color: #062b1c
+        }
+
+        .btn-danger {
+            background: var(--bad);
+            color: #fff
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border-color: rgba(37, 99, 235, .25);
+            color: var(--primary)
+        }
+
+        .btn-danger-ghost {
+            background: transparent;
+            border-color: rgba(239, 68, 68, .25);
+            color: var(--bad)
+        }
+
+        label {
+            font-weight: 900;
+            font-size: 12.5px;
+            color: #1f2a3d;
+            display: block;
+            margin: 0 0 6px
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px
+        }
+
+        @media (min-width: 900px) {
+            .form-grid {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        footer {
+            padding: 22px 16px;
+            color: #68748a;
+            text-align: center;
+            font-size: 12.5px
+        }
+
+        /* Accessibility */
+        [hidden] {
+            display: none !important
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="topbar">
+            <div class="brand">
+                <div class="logo">DC</div>
+                <div>
+                    <h1 style="margin:0">DentaCit</h1>
+                    <div>Panel del dentista</div>
+                </div>
+            </div>
+            <div style="font-weight:900;opacity:.9;font-size:13px">Dashboard</div>
+        </div>
+
+        <div class="wrap" style="padding:10px 16px 0;max-width:1120px">
+            <div class="tabs" role="tablist" aria-label="Secciones">
+                <button class="tab-btn" type="button" role="tab" data-tab="dashboard"
+                    aria-selected="true">Dashboard</button>
+                <button class="tab-btn" type="button" role="tab" data-tab="solicitudes"
+                    aria-selected="false">Solicitudes</button>
+                <button class="tab-btn" type="button" role="tab" data-tab="horarios"
+                    aria-selected="false">Horarios</button>
+                <button class="tab-btn" type="button" role="tab" data-tab="servicios"
+                    aria-selected="false">Servicios</button>
+                <button class="tab-btn" type="button" role="tab" data-tab="correos"
+                    aria-selected="false">Correos</button>
+                <button class="tab-btn" type="button" role="tab" data-tab="qr" aria-selected="false">QR</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <!-- Dashboard -->
+        <section id="tab-dashboard" class="panel" role="tabpanel">
+            <h2>Dashboard</h2>
+            <p class="muted">Vista estática de métricas y calendario (plantilla).</p>
+
+            <div class="grid-4">
+                <div class="metric">
+                    <div class="k">Pendientes</div>
+                    <div class="v">12</div>
+                    <div class="hint">Citas por revisar</div>
+                </div>
+                <div class="metric">
+                    <div class="k">Aceptadas</div>
+                    <div class="v">28</div>
+                    <div class="hint">Confirmadas</div>
+                </div>
+                <div class="metric">
+                    <div class="k">Correos enviados</div>
+                    <div class="v">41</div>
+                    <div class="hint">Últimas campañas</div>
+                </div>
+                <div class="metric">
+                    <div class="k">Ingresos estimados</div>
+                    <div class="v">$56,800</div>
+                    <div class="hint">Suma proyectada</div>
+                </div>
+            </div>
+
+            <div class="cards-row" style="margin-top:12px">
+                <div class="calendar">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                        <div>
+                            <div style="font-family:'Fraunces',serif;font-size:18px;font-weight:700">Mes actual</div>
+                            <div style="color:var(--muted);font-weight:800;margin-top:3px;font-size:12.5px">Mini
+                                calendario (plantilla)</div>
+                        </div>
+                        <div style="font-weight:900;color:#0b1220;opacity:.8">Jun 2026</div>
+                    </div>
+
+                    <div class="cal-grid">
+                        <div class="dow">L</div>
+                        <div class="dow">M</div>
+                        <div class="dow">X</div>
+                        <div class="dow">J</div>
+                        <div class="dow">V</div>
+                        <div class="dow">S</div>
+                        <div class="dow">D</div>
+                        <!-- 28 días visuales (placeholder) -->
+                        <div class="day">1</div>
+                        <div class="day">2</div>
+                        <div class="day">3</div>
+                        <div class="day">4</div>
+                        <div class="day">5</div>
+                        <div class="day">6</div>
+                        <div class="day">7</div>
+                        <div class="day">8</div>
+                        <div class="day">9</div>
+                        <div class="day">10</div>
+                        <div class="day">11</div>
+                        <div class="day">12</div>
+                        <div class="day">13</div>
+                        <div class="day">14</div>
+                        <div class="day">15</div>
+                        <div class="day">16</div>
+                        <div class="day">17</div>
+                        <div class="day">18</div>
+                        <div class="day">19</div>
+                        <div class="day">20</div>
+                        <div class="day">21</div>
+                        <div class="day">22</div>
+                        <div class="day">23</div>
+                        <div class="day">24</div>
+                        <div class="day">25</div>
+                        <div class="day">26</div>
+                        <div class="day">27</div>
+                        <div class="day">28</div>
+                    </div>
+                </div>
+
+                <div class="calendar">
+                    <div style="font-family:'Fraunces',serif;font-size:18px;font-weight:700">Resumen rápido</div>
+                    <div class="muted" style="margin:8px 0 10px">Citas del día y seguimiento.</div>
+                    <div style="display:grid;gap:10px">
+                        <div
+                            style="display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border);border-radius:12px;padding:12px;background:#fff">
+                            <div>
+                                <div style="font-weight:950">Hoy - Pendientes</div>
+                                <div style="color:var(--muted);font-size:12.5px;margin-top:3px">Requieren confirmación
+                                </div>
+                            </div>
+                            <span class="badge badge-pend">5</span>
+                        </div>
+                        <div
+                            style="display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border);border-radius:12px;padding:12px;background:#fff">
+                            <div>
+                                <div style="font-weight:950">Hoy - Aceptadas</div>
+                                <div style="color:var(--muted);font-size:12.5px;margin-top:3px">En agenda</div>
+                            </div>
+                            <span class="badge badge-ok">9</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solicitudes -->
+        <section id="tab-solicitudes" class="panel" role="tabpanel" hidden>
+            <h2>Solicitudes</h2>
+            <p class="muted">Lista de citas con acciones. (Plantilla)</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Paciente</th>
+                        <th>Servicio</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Síntomas</th>
+                        <th>Costo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>María Pérez</td>
+                        <td>Limpieza</td>
+                        <td>2026-06-05</td>
+                        <td>10:00</td>
+                        <td>Inflamación</td>
+                        <td>$600</td>
+                        <td>
+                            <span class="badge badge-pend">Pendiente</span>
+                            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+                                <button class="btn btn-success" type="button">Aceptar</button>
+                                <button class="btn btn-danger" type="button">Rechazar</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Carlos Gómez</td>
+                        <td>Consulta General</td>
+                        <td>2026-06-10</td>
+                        <td>14:00</td>
+                        <td>Dolor</td>
+                        <td>$350</td>
+                        <td>
+                            <span class="badge badge-ok">Aceptada</span>
+                            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+                                <button class="btn btn-success" type="button">Aceptar</button>
+                                <button class="btn btn-danger" type="button">Rechazar</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Ana Torres</td>
+                        <td>Extracción</td>
+                        <td>2026-06-20</td>
+                        <td>09:00</td>
+                        <td>Sensibilidad</td>
+                        <td>$800</td>
+                        <td>
+                            <span class="badge badge-bad">Rechazada</span>
+                            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+                                <button class="btn btn-success" type="button">Aceptar</button>
+                                <button class="btn btn-danger" type="button">Rechazar</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Horarios -->
+        <section id="tab-horarios" class="panel" role="tabpanel" hidden>
+            <h2>Horarios</h2>
+            <p class="muted">Selecciona horarios disponibles. (Plantilla)</p>
+
+            <form method="POST" action="">
+                <div class="muted" style="margin:0 0 10px;font-weight:800;color:var(--deep)">Horarios de 9am a 5pm</div>
+                <div class="form-grid">
+                    <div class="step" style="border:none;padding:0;background:transparent">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                            <label
+                                style="display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:12px;padding:10px;background:#fff">
+                                <input type="checkbox" checked> <span style="font-weight:950">09:00</span>
+                            </label>
+                            <label
+                                style="display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:12px;padding:10px;background:#fff">
+                                <input type="checkbox"> <span style="font-weight:950">10:00</span>
+                            </label>
+                            <label
+                                style="display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:12px;padding:10px;background:#fff">
+                                <input type="checkbox"> <span style="font-weight:950">11:00</span>
+                            </label>
+                            <label
+                                style="display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:12px;padding:10px;background:#fff">
+                                <input type="checkbox" checked> <span style="font-weight:950">12:00</span>
+                            </label>
+                            <label
+                                style="display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:12px;padding:10px;background:#fff">
+                                <input type="checkbox"> <span style="font-weight:950">13:00</span>
+                            </label>
+                            <label
+                                style="display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:12px;padding:10px;background:#fff">
+                                <input type="checkbox"> <span style="font-weight:950">14:00</span>
+                            </label>
+                            <label
+                                style="display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:12px;padding:10px;background:#fff">
+                                <input type="checkbox" checked> <span style="font-weight:950">15:00</span>
+                            </label>
+                            <label
+                                style="display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:12px;padding:10px;background:#fff">
+                                <input type="checkbox"> <span style="font-weight:950">16:00</span>
+                            </label>
+                            <label
+                                style="display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:12px;padding:10px;background:#fff">
+                                <input type="checkbox"> <span style="font-weight:950">17:00</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="calendar" style="box-shadow:none">
+                            <div style="font-family:'Fraunces',serif;font-size:18px;font-weight:700">Guardar cambios
+                            </div>
+                            <div class="muted" style="margin-top:8px">Aplica los horarios seleccionados.</div>
+                            <button class="btn btn-primary" type="submit">Guardar horarios</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- Servicios -->
+        <section id="tab-servicios" class="panel" role="tabpanel" hidden>
+            <h2>Servicios</h2>
+            <p class="muted">Gestiona servicios y precios. (Plantilla)</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Servicio</th>
+                        <th>Precio</th>
+                        <th>Estado</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Consulta General</td>
+                        <td>$350</td>
+                        <td><span class="badge badge-ok">Activo</span></td>
+                        <td><button class="btn btn-danger-ghost" type="button">Eliminar</button></td>
+                    </tr>
+                    <tr>
+                        <td>Limpieza</td>
+                        <td>$600</td>
+                        <td><span class="badge badge-ok">Activo</span></td>
+                        <td><button class="btn btn-danger-ghost" type="button">Eliminar</button></td>
+                    </tr>
+                    <tr>
+                        <td>Extracción</td>
+                        <td>$800</td>
+                        <td><span class="badge badge-pend">Revisar</span></td>
+                        <td><button class="btn btn-danger-ghost" type="button">Eliminar</button></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="panel" style="margin-top:14px">
+                <h2 style="margin-bottom:6px">Agregar nuevo servicio</h2>
+                <form method="POST" action="">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label>Nombre del servicio</label>
+                            <input type="text" name="s-nombre" placeholder="Ej. Ortodoncia">
+                        </div>
+                        <div class="field">
+                            <label>Precio</label>
+                            <input type="number" name="s-precio" placeholder="18000">
+                        </div>
+                    </div>
+                    <div class="actions" style="margin-top:12px">
+                        <button class="btn btn-primary" type="submit">Agregar</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Correos -->
+        <section id="tab-correos" class="panel" role="tabpanel" hidden>
+            <h2>Correos</h2>
+            <p class="muted">Historial de envíos. (Plantilla)</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Paciente</th>
+                        <th>Servicio</th>
+                        <th>Fecha</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>María Pérez</td>
+                        <td>Consulta General</td>
+                        <td>2026-06-01</td>
+                        <td><span class="badge badge-ok">Enviado</span></td>
+                    </tr>
+                    <tr>
+                        <td>Carlos Gómez</td>
+                        <td>Limpieza</td>
+                        <td>2026-06-02</td>
+                        <td><span class="badge badge-pend">Pendiente</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- QR -->
+        <section id="tab-qr" class="panel" role="tabpanel" hidden>
+            <h2>QR</h2>
+            <p class="muted">Genera y comparte tu código QR. (Plantilla)</p>
+
+            <div style="display:flex;justify-content:center">
+                <div
+                    style="width:min(360px,100%);border:1px solid var(--border);border-radius:16px;background:#fff;padding:16px">
+                    <div style="text-align:center;font-weight:950;margin-bottom:10px;color:#1f2a3d">Placeholder del QR
+                    </div>
+                    <div
+                        style="display:grid;place-items:center;background:#f8fafc;border-radius:14px;height:240px;border:1px dashed rgba(15,35,64,.25)">
+                        <div
+                            style="width:150px;height:150px;background:linear-gradient(180deg,#0F2340,#1c3f7c);border-radius:12px;opacity:.9">
+                        </div>
+                    </div>
+
+                    <div class="actions" style="margin-top:12px;justify-content:center">
+                        <button class="btn btn-primary" type="button">Descargar QR</button>
+                        <button class="btn btn-ghost" type="button">Imprimir</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        DentaCit © 2026
+    </footer>
+
+    <script>
+        (function () {
+            const buttons = document.querySelectorAll('.tab-btn');
+            const panels = {
+                dashboard: document.getElementById('tab-dashboard'),
+                solicitudes: document.getElementById('tab-solicitudes'),
+                horarios: document.getElementById('tab-horarios'),
+                servicios: document.getElementById('tab-servicios'),
+                correos: document.getElementById('tab-correos'),
+                qr: document.getElementById('tab-qr')
+            };
+
+            function setActive(tab) {
+                buttons.forEach(b => {
+                    const selected = b.getAttribute('data-tab') === tab;
+                    b.setAttribute('aria-selected', selected ? 'true' : 'false');
+                });
+                Object.keys(panels).forEach(k => {
+                    const el = panels[k];
+                    if (!el) return;
+                    el.hidden = k !== tab;
+                });
+            }
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => setActive(btn.getAttribute('data-tab')));
+            });
+        })();
+    </script>
+</body>
+
+</html>

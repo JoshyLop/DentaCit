@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DentaCit - Agenda tu cita dental</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --deep: #0F2340;
+            --primary: #2563EB;
+            --bg: #F1F3F8;
+            --card: #FFFFFF;
+            --pending: #F59E0B;
+            --ok: #10B981;
+            --bad: #EF4444;
+            --text: #0b1220;
+            --muted: #5b667a;
+            --border: #e6e9f2;
+            --shadow: 0 10px 30px rgba(15, 35, 64, .08);
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        a {
+            color: inherit
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: linear-gradient(180deg, rgba(15, 35, 64, 1) 0%, rgba(15, 35, 64, .96) 100%);
+            color: #fff;
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: #fff;
+            display: grid;
+            place-items: center;
+            color: var(--deep);
+            font-weight: 800;
+            letter-spacing: -.02em;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, .15);
+            flex: 0 0 auto;
+        }
+
+        .brand h1 {
+            font-family: "Fraunces", serif;
+            font-size: 18px;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .subtitle {
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, .85);
+            margin-top: 2px;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 18px 16px 44px
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 16px;
+            margin: 14px 0;
+        }
+
+        .card h2 {
+            font-family: "Fraunces", serif;
+            margin: 0 0 8px;
+            font-size: 20px;
+        }
+
+        .card p {
+            margin: 0 0 12px;
+            color: var(--muted);
+            line-height: 1.45
+        }
+
+        /* Steps */
+        .steps {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .step {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            background: #fff;
+        }
+
+        .step-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .pill {
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, .08);
+            color: #1d4ed8;
+            border: 1px solid rgba(37, 99, 235, .18);
+            font-weight: 700;
+        }
+
+        .step h3 {
+            margin: 0;
+            font-size: 16px;
+            font-family: "Fraunces", serif;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px
+        }
+
+        @media (min-width: 900px) {
+            .steps {
+                grid-template-columns: repeat(3, 1fr)
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .card {
+                padding: 20px
+            }
+        }
+
+        /* Form */
+        label {
+            font-weight: 700;
+            font-size: 13px;
+            color: #1f2a3d;
+            display: block;
+            margin: 0 0 6px
+        }
+
+        .field {
+            margin: 10px 0
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        textarea {
+            min-height: 96px;
+            resize: vertical
+        }
+
+        input[type="radio"] {
+            accent-color: var(--primary)
+        }
+
+        .service-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        @media (min-width: 520px) {
+            .service-list {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        .service-option {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: #fff;
+        }
+
+        .service-option strong {
+            display: block;
+            font-size: 14px
+        }
+
+        .service-option span {
+            display: block;
+            color: var(--muted);
+            font-size: 12.5px;
+            margin-top: 2px
+        }
+
+        /* Buttons */
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .btn {
+            appearance: none;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: transform .06s ease, filter .2s ease;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .btn:active {
+            transform: translateY(1px)
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff
+        }
+
+        .btn-primary:hover {
+            filter: brightness(.97)
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border-color: rgba(37, 99, 235, .25);
+            color: var(--primary)
+        }
+
+        /* Table/cards */
+        .citas-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px
+        }
+
+        @media (min-width: 900px) {
+            .citas-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid var(--border)
+        }
+
+        thead th {
+            background: #f8f9fc;
+            font-size: 12.5px;
+            color: #344055;
+            text-align: left;
+            padding: 12px
+        }
+
+        tbody td {
+            padding: 12px;
+            border-top: 1px solid var(--border);
+            font-size: 13.5px;
+            color: #111827
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-size: 12.5px;
+            border: 1px solid transparent;
+        }
+
+        .badge-pend {
+            background: rgba(245, 158, 11, .14);
+            color: #92400e;
+            border-color: rgba(245, 158, 11, .22)
+        }
+
+        .badge-ok {
+            background: rgba(16, 185, 129, .14);
+            color: #065f46;
+            border-color: rgba(16, 185, 129, .22)
+        }
+
+        .badge-bad {
+            background: rgba(239, 68, 68, .14);
+            color: #7f1d1d;
+            border-color: rgba(239, 68, 68, .22)
+        }
+
+        /* Footer */
+        footer {
+            padding: 24px 16px;
+            color: #68748a;
+            text-align: center;
+            font-size: 12.5px;
+        }
+
+        /* Mobile tweaks */
+        @media (max-width: 360px) {
+            .service-list {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="logo">DC</div>
+                <div style="min-width:0">
+                    <h1>DentaCit</h1>
+                    <div class="subtitle">Agenda tu cita dental</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card" aria-labelledby="agenda-title">
+            <h2 id="agenda-title">Agenda tu cita dental</h2>
+            <p>Selecciona un servicio, elige fecha y horario, y completa tus datos. Tu solicitud quedará registrada.</p>
+
+            <form method="POST" action="">
+                <div class="steps">
+                    <!-- Paso 1 -->
+                    <div class="step">
+                        <div class="step-title">
+                            <h3>Paso 1</h3>
+                            <span class="pill">Servicio</span>
+                        </div>
+                        <div class="field">
+                            <label>Selecciona un servicio</label>
+                            <div class="service-list">
+                                <label class="service-option">
+                                    <input type="radio" name="servicio" value="Consulta General" required>
+                                    <div>
+                                        <strong>Consulta General</strong>
+                                        <span>$350</span>
+                                    </div>
+                                </label>
+
+                                <label class="service-option">
+                                    <input type="radio" name="servicio" value="Limpieza">
+                                    <div>
+                                        <strong>Limpieza</strong>
+                                        <span>$600</span>
+                                    </div>
+                                </label>
+
+                                <label class="service-option">
+                                    <input type="radio" name="servicio" value="Extracción">
+                                    <div>
+                                        <strong>Extracción</strong>
+                                        <span>$800</span>
+                                    </div>
+                                </label>
+
+                                <label class="service-option">
+                                    <input type="radio" name="servicio" value="Blanqueamiento">
+                                    <div>
+                                        <strong>Blanqueamiento</strong>
+                                        <span>$1800</span>
+                                    </div>
+                                </label>
+
+                                <label class="service-option">
+                                    <input type="radio" name="servicio" value="Implante">
+                                    <div>
+                                        <strong>Implante</strong>
+                                        <span>$12000</span>
+                                    </div>
+                                </label>
+
+                                <label class="service-option">
+                                    <input type="radio" name="servicio" value="Ortodoncia">
+                                    <div>
+                                        <strong>Ortodoncia</strong>
+                                        <span>$18000</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Paso 2 -->
+                    <div class="step">
+                        <div class="step-title">
+                            <h3>Paso 2</h3>
+                            <span class="pill">Fecha y horario</span>
+                        </div>
+
+                        <div class="field">
+                            <label>Fecha</label>
+                            <input type="date" name="fecha" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Horario disponible</label>
+                            <select name="horario" required>
+                                <option value="">Selecciona una hora</option>
+                                <option>09:00</option>
+                                <option>10:00</option>
+                                <option>11:00</option>
+                                <option>12:00</option>
+                                <option>13:00</option>
+                                <option>14:00</option>
+                                <option>15:00</option>
+                                <option>16:00</option>
+                                <option>17:00</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Paso 3 -->
+                    <div class="step">
+                        <div class="step-title">
+                            <h3>Paso 3</h3>
+                            <span class="pill">Datos del paciente</span>
+                        </div>
+
+                        <div class="field">
+                            <label>Nombre</label>
+                            <input type="text" name="nombre" placeholder="Tu nombre" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Correo</label>
+                            <input type="email" name="correo" placeholder="correo@ejemplo.com" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Teléfono</label>
+                            <input type="tel" name="telefono" placeholder="+52 55 0000 0000" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Síntomas</label>
+                            <textarea name="sintomas" placeholder="Describe brevemente tus síntomas"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions" style="margin-top:14px">
+                    <button class="btn btn-primary" type="submit">Enviar solicitud</button>
+                    <button class="btn btn-ghost" type="reset">Limpiar</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Mis citas -->
+        <section class="card" aria-labelledby="citas-title">
+            <h2 id="citas-title">Mis citas</h2>
+            <p>Revisa el estado de tus solicitudes. (Vista estática de plantilla)</p>
+
+            <div class="citas-grid">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Servicio</th>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Consulta General</td>
+                            <td>2026-06-05</td>
+                            <td>10:00</td>
+                            <td><span class="badge badge-pend">Pendiente</span></td>
+                        </tr>
+                        <tr>
+                            <td>Limpieza</td>
+                            <td>2026-06-12</td>
+                            <td>14:00</td>
+                            <td><span class="badge badge-ok">Aceptada</span></td>
+                        </tr>
+                        <tr>
+                            <td>Extracción</td>
+                            <td>2026-06-20</td>
+                            <td>09:00</td>
+                            <td><span class="badge badge-bad">Rechazada</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Perfil paciente -->
+        <section class="card" aria-labelledby="perfil-title">
+            <h2 id="perfil-title">Perfil del paciente</h2>
+            <p>Actualiza tu información para que el dentista pueda atenderte mejor.</p>
+
+            <form method="POST" action="">
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Nombre</label>
+                        <input type="text" name="p-nombre" value="María Pérez">
+                    </div>
+                    <div class="field">
+                        <label>Correo</label>
+                        <input type="email" name="p-correo" value="maria.perez@email.com">
+                    </div>
+                    <div class="field">
+                        <label>Teléfono</label>
+                        <input type="tel" name="p-telefono" value="+52 55 1234 5678">
+                    </div>
+                    <div class="field">
+                        <label>Fecha de nacimiento</label>
+                        <input type="date" name="p-nacimiento" value="1998-02-10">
+                    </div>
+                    <div class="field">
+                        <label>Tipo de sangre</label>
+                        <select name="p-sangre">
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B-</option>
+                            <option>O+</option>
+                            <option>O-</option>
+                            <option>AB+</option>
+                            <option>AB-</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Alergias</label>
+                        <input type="text" name="p-alergias" value="Ninguna">
+                    </div>
+                </div>
+
+                <div class="actions" style="margin-top:14px">
+                    <button class="btn btn-primary" type="submit">Guardar cambios</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        DentaCit © 2026
+    </footer>
+</body>
+
+</html>

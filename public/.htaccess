@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# No reescribir si existe el archivo o directorio
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Todo lo demás a index.php
+RewriteRule ^ index.php [L]
+

@@ -1,0 +1,10 @@
+# Vendor
+/vendor/
+
+# Database credentials
+config/database.php
+
+# OS files
+.DS_Store
+Thumbs.db
+

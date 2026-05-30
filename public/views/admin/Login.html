@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DentaCit - Acceso Dentista</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --deep: #0F2340;
+            --primary: #2563EB;
+            --bg: #F1F3F8;
+            --card: #FFFFFF;
+            --pending: #F59E0B;
+            --ok: #10B981;
+            --bad: #EF4444;
+            --border: #e6e9f2;
+            --shadow: 0 10px 30px rgba(15, 35, 64, .08);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: #0b1220;
+        }
+
+        header {
+            padding: 28px 16px 10px;
+            max-width: 980px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: #fff;
+            display: grid;
+            place-items: center;
+            color: var(--deep);
+            font-weight: 900;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, .12)
+        }
+
+        h1 {
+            margin: 0;
+            font-family: "Fraunces", serif;
+            font-size: 22px
+        }
+
+        .subtitle {
+            color: #6b7588;
+            font-weight: 800;
+            font-size: 13.5px;
+            margin-top: 3px
+        }
+
+        .wrap {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 16px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            padding: 8px 0 40px;
+        }
+
+        @media (min-width: 900px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+                align-items: start
+            }
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 18px;
+        }
+
+        .card h2 {
+            margin: 0 0 8px;
+            font-family: "Fraunces", serif;
+            font-size: 20px;
+        }
+
+        .small {
+            color: #5b667a;
+            line-height: 1.5;
+            margin: 0 0 14px;
+            font-weight: 700;
+            font-size: 13.5px
+        }
+
+        label {
+            font-weight: 900;
+            font-size: 12.5px;
+            color: #1f2a3d;
+            display: block;
+            margin: 0 0 6px
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            color: #334155;
+            font-size: 13.5px
+        }
+
+        input[type="checkbox"] {
+            accent-color: var(--primary)
+        }
+
+        .btn {
+            appearance: none;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-weight: 950;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: transform .06s ease, filter .2s ease;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .btn:active {
+            transform: translateY(1px)
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff
+        }
+
+        .btn-primary:hover {
+            filter: brightness(.97)
+        }
+
+        .link {
+            color: var(--primary);
+            font-weight: 900;
+            text-decoration: none
+        }
+
+        .link:hover {
+            text-decoration: underline
+        }
+
+        .footer-note {
+            color: #6b7588;
+            font-size: 12.5px;
+            font-weight: 800;
+            margin-top: 10px;
+            line-height: 1.4
+        }
+
+        footer {
+            padding: 22px 16px;
+            color: #68748a;
+            text-align: center;
+            font-size: 12.5px
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                scroll-behavior: auto;
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="brand">
+            <div class="logo">DC</div>
+            <div>
+                <h1>DentaCit - Acceso Dentista</h1>
+                <div class="subtitle">Panel del dentista</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="grid">
+            <!-- Login -->
+            <section class="card" aria-labelledby="login-title">
+                <h2 id="login-title">Ingresar</h2>
+                <p class="small">Acceso seguro · Solo dentistas registrados</p>
+
+                <form method="POST" action="">
+                    <div class="field">
+                        <label>Correo</label>
+                        <input type="email" name="correo" placeholder="doctor@consultorio.com" required>
+                    </div>
+
+                    <div class="field" style="margin-top:12px">
+                        <label>Contraseña</label>
+                        <input type="password" name="password" placeholder="••••••••" required>
+                    </div>
+
+                    <div class="row" style="margin-top:12px">
+                        <label class="remember">
+                            <input type="checkbox" name="recordarme"> Recordarme
+                        </label>
+                        <a class="link" href="#">¿Olvidaste tu contraseña?</a>
+                    </div>
+
+                    <div style="margin-top:14px">
+                        <button class="btn btn-primary" type="submit">Ingresar</button>
+                    </div>
+
+                    <div class="footer-note">No se realiza login real en esta plantilla. Conecta después con tu backend
+                        PHP.</div>
+                </form>
+            </section>
+
+            <!-- Recuperar contraseña -->
+            <section class="card" aria-labelledby="recover-title">
+                <h2 id="recover-title">Recuperar contraseña</h2>
+                <p class="small">Se enviará un enlace a tu correo.</p>
+
+                <form method="POST" action="">
+                    <div class="field">
+                        <label>Correo</label>
+                        <input type="email" name="correo-recuperacion" placeholder="tu@correo.com" required>
+                    </div>
+
+                    <div style="margin-top:14px">
+                        <button class="btn btn-primary" type="submit">Enviar enlace</button>
+                    </div>
+
+                    <div class="footer-note">Si no recibes el correo, revisa tu carpeta de spam.</div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        DentaCit © 2026
+    </footer>
+</body>
+
+</html>
